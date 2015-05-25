@@ -1,5 +1,3 @@
-###Computed Properties
-
 Store and CollectionStores has computed properties like Ember.js. Computed
 properties let you declare functions that are properties that are computed in
 certain events of your store. Look the example below:
