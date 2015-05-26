@@ -13,5 +13,5 @@ var Person = Fluxo.Store.extend({
 
 var samuel = new Person();
 
-samuel.sayHellow() // => alert the "Hello" string
+samuel.sayHello(); // => alert the "Hello" string
 ```
