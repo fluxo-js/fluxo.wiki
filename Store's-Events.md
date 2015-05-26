@@ -1,4 +1,4 @@
-`Fluxo.Store` and `Fluxo.CollectionStore` can emits and react on events, using the
+Fluxo.Store and Fluxo.CollectionStore can emits and react on events, using the
 `on` and `trigger` methods.
 
 The `on` method accepts two arguments, the first is an array of events names
