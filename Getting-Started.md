@@ -149,3 +149,7 @@ var PersonComponent = React.createClass({
 Now you click on the button, the action _giveNewName_ is called, the store is updated and emits the change signal and the view reacts on the changes presenting the new state. Awesome, isn't it?
 
 And it is, a very simple Fluxo app. I hope that you have understand and don't forget to read the full [Fluxo documentation](https://github.com/samuelsimoes/fluxo), [React.js documentation](https://facebook.github.io/react/) and [Facebook Flux documentation](https://facebook.github.io/flux/).
+
+###Some examples
+* [TodoMVC](http://github.com/samuelsimoes/todomvc-fluxo)
+* [Chrome Basecamp Notifier](https://github.com/samuelsimoes/chrome-basecamp-notifier/blob/master/src/js/popup.js)
