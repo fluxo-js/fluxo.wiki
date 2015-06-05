@@ -5,7 +5,7 @@ The Facebook Flux is explicit where the mediation code should be placed:
 
 And the Fluxo recommends the just opposite and also removes the dispatcher and I explain why.
 
-On Facebook Flux you need make the routine orchestration calling events on the action creators that are propagated to stores through the dispatchers. If you think, create an action creator that calls events on dispatcher that propagates to stores, beyond of it sounds unnecessary, it's very close that we are doing on Fluxo without that dispatcher bridge, we create the mediation code directly on the "action creator", all you need to do is keep your mediation code as simple as possible. This mindset makes easy to you find what an action routine do on certain place, you don't need follow chains of "waitFor" on the store layer.
+On Facebook Flux you need make the routine orchestration calling events on the action creators that are propagated to stores through the dispatchers. If you think, create an action creator that calls events on dispatcher that propagates to stores, beyond of it sounds unnecessary, it's very close that we are doing on Fluxo without that dispatcher bridge, we create the mediation code directly on the "action creator", all you need to do is keep your mediation code as simple as possible. This mindset makes easy to you find what an action routine do once it lives on a certain place, you don't need follow chains of "waitFor" on the store layer.
 
 Fluxo wants keep the most great idea from Facbook Flux that is the unidirectional flow and try cut out unnecessary (IMHO) mental models to make the newcommers life more easy.
 
