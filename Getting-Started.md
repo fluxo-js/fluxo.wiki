@@ -4,7 +4,7 @@ Fluxo provides to your app (don't worry if you don't understand wet, we'll go th
 
 * Object and arrays wrappers that emit change signals, very useful to warn a view layer to reload when one of them change.
 * A very simple actions hub.
-* A React's mixin that make easy integrate Fluxo tools with React, which I highly recomends to your view layer.
+* A way to connect stores on your React.js components.
 
 ##The sample app
 
@@ -46,34 +46,28 @@ It needs follow three important rules.
 * It need be ready to reload itself when the attached stores change.
 * It never changes the state directly. When our user execute some action on the view layer that need change our state, it just calls a specific object (which we'll talk about soon) that have this competence.
 
-On our example app we'll use [**React.js**](https://facebook.github.io/react/). The Fluxo already contains a [React mixin](https://facebook.github.io/react/docs/reusable-components.html#mixins) to attach a store on a React component, the **[Fluxo.WatchComponentMixin](https://github.com/samuelsimoes/fluxo#using-with-reactjs)**. All we need to do is include the mixin and **specify an array with the name of what props will be a fluxo store** on the **listenProps** property (line 2 and 4 below).
+On our example app we'll use [**React.js**](https://facebook.github.io/react/). The Fluxo already contains a way to attach a store on a React component, the **Fluxo.ConnectStore**. All we need to do is call the function within the component and stores.
 
 ```jsx
 var PersonComponent = React.createClass({
-  mixins: [Fluxo.WatchComponentMixin],
-
-  listenProps: ["person"],
-
   render: function() {
     return (
       <div>
-        <p><strong>Name:</strong> {this.state.person.name}</p>
+        <p><strong>Name:</strong> {this.props.person.name}</p>
         <button>Give new name!</button>
       </div>
     );
   }
 });
 
-React.render(
-  <PersonComponent person={personStore} />,
-  document.getElementById("app-container")
-);
+PersonComponent = Fluxo.ConnectStores(PersonComponent, { person: personStore });
+
+React.render(<PersonComponent/>, document.getElementById("app-container"));
 ```
 
-As you can see our attached store's data lives on the component's state upon the `this.state.person` property (line 7).
+As you can see our attached store's data lives on the component's props upon the `this.props.person` property (line 7).
 
-Every time that you call the Fluxo.Store setter, this component will receive the new data and we'll set this new state on our component, which will reload. This behaviors is brought to component through the **Fluxo.WatchComponentMixin**.
-
+Every time that you call the Fluxo.Store setter, this component will receive the new data and we'll set this new state on our component, which will reload. This behavior is brought by a wrapper component created on **Fluxo.ConnectStores**.
 
 ##Action layer
 
@@ -127,10 +121,6 @@ We'll call the **giveNewName** action on Person action handler with a new name g
 
 ```jsx
 var PersonComponent = React.createClass({
-  mixins: [Fluxo.WatchComponentMixin],
-
-  listenProps: ["person"],
-
   onClick: function () {
     Fluxo.callAction("Person", "giveNewName", Math.random());
   },
@@ -138,12 +128,14 @@ var PersonComponent = React.createClass({
   render: function() {
     return (
       <div>
-        <p><strong>Name:</strong> {this.state.person.name}</p>
+        <p><strong>Name:</strong> {this.props.person.name}</p>
         <button onClick={this.onClick}>Give new name!</button>
       </div>
     );
   }
 });
+
+PersonComponent = Fluxo.ConnectStores(PersonComponent, { person: personStore });
 ```
 
 Now you click on the button, the action _giveNewName_ is called, the store is updated and emits the change signal and the view reacts on the changes presenting the new state. Awesome, isn't it?
