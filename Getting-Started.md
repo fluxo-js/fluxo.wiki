@@ -1,10 +1,6 @@
-**[Fluxo](https://github.com/samuelsimoes/fluxo)** is a simple, lightweight and dependency free framework based on **[Facebook Flux](https://facebook.github.io/flux/)** and **[Backbone.js](http://backbonejs.org/)**.
+**[Fluxo](https://github.com/samuelsimoes/fluxo)** is a simple, lightweight and dependency free framework based on **[Facebook Flux](https://facebook.github.io/flux/)** and **[Backbone.js](http://backbonejs.org/)** ([what's the difference?](https://github.com/samuelsimoes/fluxo/wiki/Differences-from-Backbone-and-Facebook-Flux))
 
-Fluxo provides to your app (don't worry if you don't understand wet, we'll go through them soon):
-
-* Object and arrays wrappers that emit change signals, very useful to warn a view layer to reload when one of them change.
-* A very simple actions hub.
-* A way to connect stores on your React.js components.
+Fluxo provides to your app (don't worry if you don't understand wet, we'll go through them soon) object and arrays wrappers that emits change signals, very useful to notify the view layer to reload on these changes and dead simple actions hub.
 
 ##The sample app
 
@@ -46,7 +42,11 @@ It needs follow three important rules.
 * It need be ready to reload itself when the attached stores change.
 * It never changes the state directly. When our user execute some action on the view layer that need change our state, it just calls a specific object (which we'll talk about soon) that have this competence.
 
-On our example app we'll use [**React.js**](https://facebook.github.io/react/). The Fluxo already contains a way to attach a store on a React component, the **Fluxo.ConnectStore**. All we need to do is call the function within the component and stores.
+On our example app we'll use [**React.js**](https://facebook.github.io/react/). To connect your stores on your React.js component install on your app the **[FluxoReactConnectStores](https://github.com/samuelsimoes/fluxo-react-connect-stores)**, the utility that makes this connection.
+
+The **FluxoReactConnectStores** usage consist on call it with your component and your stores.
+
+The first argument are the component that you will connect and the second one is a literal object where the key is the store name and the value is the store instance.
 
 ```jsx
 var PersonComponent = React.createClass({
@@ -60,14 +60,14 @@ var PersonComponent = React.createClass({
   }
 });
 
-PersonComponent = Fluxo.ConnectStores(PersonComponent, { person: personStore });
+var PersonComponentConnected = FluxoReactConnectStores(PersonComponent, { person: personStore });
 
-React.render(<PersonComponent/>, document.getElementById("app-container"));
+React.render(<PersonComponentConnected/>, document.getElementById("app-container"));
 ```
 
-As you can see our attached store's data lives on the component's props upon the `this.props.person` property (line 7).
+As you can see our attached store's data lives on the component's props upon the `this.props.person` property (line 5).
 
-Every time that you call the Fluxo.Store setter, this component will receive the new data and we'll set this new state on our component, which will reload. This behavior is brought by a wrapper component created on **Fluxo.ConnectStores**.
+Now, every time that you call the setter on the connected stores, the component will receive the new props with the store data, which in React cause the re-render.
 
 ##Action layer
 
@@ -135,9 +135,9 @@ var PersonComponent = React.createClass({
   }
 });
 
-PersonComponent = Fluxo.ConnectStores(PersonComponent, { person: personStore });
+var PersonComponentConnected = FluxoReactConnectStores(PersonComponent, { person: personStore });
 
-React.render(<PersonComponent/>, document.findElementById("app-container"));
+React.render(<PersonComponentConnected/>, document.findElementById("app-container"));
 ```
 
 Now you click on the button, the action _giveNewName_ is called, the store is updated and emits the change signal and the view reacts on the changes presenting the new state. Awesome, isn't it?
