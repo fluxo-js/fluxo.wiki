@@ -77,12 +77,12 @@ If you have a good eye you noticed that we have a unidirectional flow on our app
 
 ![](https://s3-us-west-2.amazonaws.com/samuel-blog/fluxo-workflow.png)
 
-Using the **Fluxo#registerActionHandler** we register an action handler that groups related actions.
+Fluxo hasn't any opinion or something like "action creator wrapper". We really believe that simple javascript objects can does this job quite well.
 
-Now we'll register the **Person** action handler:
+So we'll create a POJO to handle the **Person** actions:
 
 ```javascript
-var personActionHandlerPrototype = {
+var PersonActionHandler = {
   initialize: function (personStore) {
     this.personStore = personStore;
   },
@@ -92,37 +92,21 @@ var personActionHandlerPrototype = {
   }
 };
 
-Fluxo.registerActionHandler("Person", personActionHandlerPrototype, personStore);
+PersonActionHandler.initialize(personStore);
 ```
 
-The params order are:
-
-1. Action handler identifier.
-2. Action handler prototype.
-3. Arguments that are passed to initialize action when your handler is registered.
-
-As you can see we registered it with two actions, the **initialize** action, that are called on the action handler registration and the **giveNewName** that receive one argument, a new name.
-
-We also passed to the initialize action the current person store instance that we make available internally on the action handler through the `this.personStore` property.
+As you can see we created our action handler with two actions, the **initialize** action, that we are calling right after on the object's creation and the **giveNewName** that receive one argument, a new name.
 
 ##Putting all together
 
 Now we need create the click handler on our component that gives a new name to the presented person.
 
-This click handler will use the **Fluxo#callAction** that invokes an action on ours previous registered action handler.
-
-The params order are:
-
-1. Action handler identifier that you want call.
-2. The action name.
-3. The arguments that are passed the action.
-
-We'll call the **giveNewName** action on Person action handler with a new name generated randomly.
+This click handler will invokes an action on ours previous registered action handler.
 
 ```jsx
 var PersonComponent = React.createClass({
   onClick: function () {
-    Fluxo.callAction("Person", "giveNewName", Math.random());
+    PersonActionHandler.giveNewName("A new name!");
   },
 
   render: function() {
