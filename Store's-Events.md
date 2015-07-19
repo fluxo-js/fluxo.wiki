@@ -31,6 +31,8 @@ you set an attribute using `set` method.
 The CollectionStore propagates all the children event's stores with the prefix `stores:`, so, with you
 trigger an event like "sayHello" on a store of a collection, the CollectionStore will trigger the `stores:sayHello` event.
 
+##Wildcard event
+
 Every triggered event on the CollectionStore and Store emits a wildcard event.
 
 Example: if you trigger the event "sayHello" on your store, the event called "*" will
