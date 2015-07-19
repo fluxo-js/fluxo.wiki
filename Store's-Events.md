@@ -1,5 +1,5 @@
 Fluxo.Store and Fluxo.CollectionStore can emits and react on events, using the
-`on` and `trigger` methods.
+`on`, `triggerEvent` and `triggerEvents` methods.
 
 The `on` method accepts two arguments, the first is an array of events names
 and the second is the callback.
@@ -21,12 +21,11 @@ The `trigger` method accepts one argument, the array with the events names that
 you want trigger. So every registered event on the events names will be triggered.
 
 ```javascript
-myStore.trigger(["myCustomEvent", "change"]);
+myStore.triggerEvents(["myCustomEvent", "change"]);
 ```
 
 The CollectionStore and Store emits `change` and `change:<NAME-OF-ATTRIBUTE>` when
 you set an attribute using `set` method.
 
-The CollectionStore emits `change` when something change on the store or the children
-stores, `change:stores` when something change on store, and `add` or `remove` when
-you add or remove some store.
+The CollectionStore propagates all the children event's stores with the prefix `stores:`, so, with you
+trigger an event like "sayHello" on a store of a collection, the CollectionStore will trigger the `stores:sayHello` event.
