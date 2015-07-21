@@ -26,10 +26,12 @@ myStore.triggerEvents(["myCustomEvent", "change"], "myCustomArgument");
 ```
 
 The CollectionStore and Store emits `change` and `change:<NAME-OF-ATTRIBUTE>` when
-you set an attribute using `set` method.
+you set an attribute using `set` or `setAttribute` methods.
 
 The CollectionStore propagates all the children event's stores with the prefix `stores:`, so, with you
 trigger an event like "sayHello" on a store of a collection, the CollectionStore will trigger the `stores:sayHello` event.
+
+Attention: the `change` event on CollectionStore isn't triggered  when its children stores change, this kind of event is triggered on `stores:change` name.
 
 ##Wildcard event
 
