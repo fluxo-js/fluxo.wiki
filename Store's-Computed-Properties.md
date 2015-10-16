@@ -30,8 +30,7 @@ var Todos = Fluxo.CollectionStore.extend({
   },
 
   doneCount: function() {
-    var count; // compute the done todos count...
-    return count;
+    return this.stores.filter(todo => todo.done).length;
   }
 });
 
