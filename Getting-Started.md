@@ -1,5 +1,7 @@
 Fluxo provides to your app object and arrays wrappers to improve the state management, an important part of any javascript app today. On this tutorial we going to see how create a simple app using it and React.js.
 
+:bulb: You can check and try this on the **[JSFiddle](https://jsfiddle.net/samuelsimoes/j6ggckpt)**.
+
 ##The sample app
 
 Let's create a super simple app that shows some person's name and has a button to change it like this:
@@ -102,7 +104,7 @@ This click handler will invokes an action on our previous created action handler
 ```jsx
 var PersonComponent = React.createClass({
   onClick: function () {
-    PersonActionHandler.giveNewName("A new name!");
+    PersonActionHandler.giveNewName("A new name! " + new Date().toString());
   },
 
   render: function() {
