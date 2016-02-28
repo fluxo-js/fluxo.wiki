@@ -1,32 +1,28 @@
-**[Fluxo](https://github.com/samuelsimoes/fluxo)** is a simple, lightweight and dependency free framework based on **[Facebook Flux](https://facebook.github.io/flux/)** and **[Backbone.js](http://backbonejs.org/)** ([what's the difference?](https://github.com/samuelsimoes/fluxo/wiki/Differences-from-Backbone-and-Facebook-Flux))
-
-Fluxo provides to your app (don't worry if you don't understand wet, we'll go through them soon) object and arrays wrappers that emits change signals, very useful to notify the view layer to reload on these changes and dead simple actions hub.
+Fluxo provides to your app object and arrays wrappers to improve the state management, an important part of any javascript app today. On this tutorial we going to see how create a simple app using it and React.js.
 
 ##The sample app
 
-Let's create a super simple app that shows some person name and have a button to change it like this:
+Let's create a super simple app that shows some person's name and has a button to change it like this:
 
 ![](https://s3-us-west-2.amazonaws.com/samuel-blog/fluxo-app.png)
 
-At first glance you already are saying _"I can do this with one line of vanilla JS"_, and ok, you can, but this very simple example is only to show the most basic implementation of a Fluxo app. Fluxo proposes a structured and predictable way to create dynamic apps that relies on an unidirectional data flow instead of "manually poke" DOM.
+At first glance you already are saying _"I can do this with one line of vanilla JS"_, and ok, it can be done with one JS line, but this very simple example is only to show the most basic implementation of an app using Fluxo. Fluxo proposes a structured and predictable way to create dynamic apps that relies on an unidirectional data flow instead of "manually poke" DOM.
 
 ##Store
 
-A good start point to a Fluxo app is instantiate a **store** that will hold the state of your app. The initial state of our app will be the informations about the presented person.
+A good start point to our app is the instantiation of the person **store** that will hold the state of the person entity.
 
 ```js
-var personStore = new Fluxo.Store({ name: "Foo Name" });
+var personStore = new Fluxo.ObjectStore({ name: "Foo Name" });
 ```
 
-Every time that I need change this store's data we'll invoke specific methods provides by **Fluxo.Store** to change this data. Example: if you need set a new name you follow this:
+Every time that I need change this store's data we'll invoke specific methods provided by **Fluxo.ObjectStore** to change this data. Example: if you need to set a new name you follow this:
 
 ```js
 personStore.setAttribute("name", "My new name");
 ```
 
-We'll see soon for what we are using this setter.
-
-All store's data lives on `data` property.
+All store's data lives on store's `data` attribute.
 
 ```js
 personStore.data.name // => "Foo Name"
@@ -38,15 +34,15 @@ The view layer will present our state, which we are holding on the **personStore
 
 It needs follow three important rules.
 
-* It only presents the current state of the attached store.
+* It only presents the current state of the attached stores.
 * It need be ready to reload itself when the attached stores change.
-* It never changes the state directly. When our user execute some action on the view layer that need change our state, it just calls a specific object (which we'll talk about soon) that have this competence.
+* It never changes the state/store directly. When our user execute some action on the view layer that needs change our state, it just calls a specific object (which we'll talk about soon) that have this competence.
 
-On our example app we'll use [**React.js**](https://facebook.github.io/react/). To connect your stores on your React.js component install on your app the **[FluxoReactConnectStores](https://github.com/samuelsimoes/fluxo-react-connect-stores)**, the utility that makes this connection.
+On our app we'll use [**React.js**](https://facebook.github.io/react/) to the view layer. To connect our stores on your React.js component you going to need **[FluxoReactConnectStores](https://github.com/fluxo-js/fluxo-react-connect-stores)**, the utility that makes this connection.
 
-The **FluxoReactConnectStores** usage consist on call it with your component and your stores.
+The **FluxoReactConnectStores** usage consist on calling it with your component and your stores.
 
-The first argument are the component that you will connect and the second one is a literal object where the key is the store name and the value is the store instance.
+The first argument is the component that you will connect and the second one is a literal object where the key is the store name and the value is the store instance. Look the example below:
 
 ```jsx
 var PersonComponent = React.createClass({
@@ -65,9 +61,9 @@ var PersonComponentConnected = FluxoReactConnectStores(PersonComponent, { person
 React.render(<PersonComponentConnected/>, document.getElementById("app-container"));
 ```
 
-As you can see our attached store's data lives on the component's props upon the `this.props.person` property (line 5).
+As you can see our attached store's data will be available on the component's props upon the `this.props.person` (line 5).
 
-Now, every time that you call the setter on the connected stores, the component will receive the new props with the store data, which in React cause the re-render.
+Now, every time that you change the store's data, the component will receive the new state, which in React cause the re-render.
 
 ##Action layer
 
@@ -75,9 +71,9 @@ The action layer is where you should put the _mediation code_. Example: when our
 
 If you have a good eye you noticed that we have a unidirectional flow on our app expressed on the image below. This makes our app much more easy to understand and predict what some action will do, once we have the action routine on a specific place.
 
-![](https://s3-us-west-2.amazonaws.com/samuel-blog/fluxo-workflow.png)
+![](https://s3-us-west-2.amazonaws.com/samuel-blog/fluxo.png)
 
-Fluxo hasn't any opinion or something like "action creator wrapper". We really believe that simple javascript objects can does this job quite well.
+Fluxo hasn't any opinion or something like "action creator wrapper". We really believe that simple javascript objects can do this job quite well.
 
 So we'll create a POJO to handle the **Person** actions:
 
@@ -99,9 +95,9 @@ As you can see we created our action handler with two actions, the **initialize*
 
 ##Putting all together
 
-Now we need create the click handler on our component that gives a new name to the presented person.
+Now we need to create the click handler on our component that gives a new name to the presented person.
 
-This click handler will invokes an action on ours previous registered action handler.
+This click handler will invokes an action on our previous created action handler.
 
 ```jsx
 var PersonComponent = React.createClass({
@@ -126,8 +122,9 @@ React.render(<PersonComponentConnected/>, document.findElementById("app-containe
 
 Now you click on the button, the action _giveNewName_ is called, the store is updated and emits the change signal and the view reacts on the changes presenting the new state. Awesome, isn't it?
 
-And it is, a very simple Fluxo app. I hope that you have understand and don't forget to read the full [Fluxo documentation](https://github.com/samuelsimoes/fluxo), [React.js documentation](https://facebook.github.io/react/) and [Facebook Flux documentation](https://facebook.github.io/flux/).
+And it is, a very simple app with Fluxo and React.js. I hope that you have understand and don't forget to read the full [Fluxo documentation](https://github.com/fluxo-js/fluxo), [React.js documentation](https://facebook.github.io/react/) and [Facebook Flux documentation](https://facebook.github.io/flux/).
 
 ###Some examples
 * [TodoMVC](http://github.com/samuelsimoes/todomvc-fluxo)
 * [Chrome Basecamp Notifier](https://github.com/samuelsimoes/chrome-basecamp-notifier/blob/master/src/js/popup.js)
+* [Game Fluxo](https://github.com/samuelsimoes/game-fluxo/)
