@@ -117,7 +117,7 @@ var PersonComponent = React.createClass({
 
 var PersonComponentConnected = FluxoReactConnectStores(PersonComponent, { person: personStore });
 
-React.render(<PersonComponentConnected/>, document.findElementById("app-container"));
+React.render(<PersonComponentConnected/>, document.getElementById("app-container"));
 ```
 
 Now you click on the button, the action _giveNewName_ is called, the store is updated and emits the change signal and the view reacts on the changes presenting the new state. Awesome, isn't it?
