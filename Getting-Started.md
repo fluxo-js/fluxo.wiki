@@ -1,4 +1,4 @@
-Fluxo provides to your app object and arrays wrappers to improve the state management, an important part of any javascript app today. On this tutorial we going to see how create a simple app using it and React.js.
+Fluxo provides to your app object and arrays wrappers to improve the state management, an important part of any javascript app today. In this tutorial we going to see how create a simple app using it and React.js.
 
 :bulb: You can check and try this on the **[JSFiddle](https://jsfiddle.net/samuelsimoes/j6ggckpt)**.
 
@@ -8,7 +8,7 @@ Let's create a super simple app that shows some person's name and has a button t
 
 ![](https://s3-us-west-2.amazonaws.com/samuel-blog/fluxo-app.png)
 
-At first glance you already are saying _"I can do this with one line of vanilla JS"_, and ok, it can be done with one JS line, but this very simple example is only to show the most basic implementation of an app using Fluxo. Fluxo proposes a structured and predictable way to create dynamic apps that relies on an unidirectional data flow instead of "manually poke" DOM.
+At first glance you already are saying _"I can do this with one line of vanilla JS"_, and ok, it can be done with one JS line, but this very simple example is only to show the most basic implementation of an app using Fluxo. This tutorial proposes a structured and predictable way to create dynamic apps that relies on an unidirectional data flow instead of "manually poke" DOM.
 
 ##Store
 
@@ -34,7 +34,7 @@ personStore.data.name // => "Foo Name"
 
 The view layer will present our state, which we are holding on the **personStore** instance created above.
 
-It needs follow three important rules.
+It needs to follow three important rules.
 
 * It only presents the current state of the attached stores.
 * It need be ready to reload itself when the attached stores change.
@@ -99,7 +99,7 @@ As you can see we created our action handler with two actions, the **initialize*
 
 Now we need to create the click handler on our component that gives a new name to the presented person.
 
-This click handler will invokes an action on our previous created action handler.
+This click handler will invoke an action on our previous created action handler.
 
 ```jsx
 var PersonComponent = React.createClass({
