@@ -1,4 +1,4 @@
-Fluxo provides to your app object and arrays wrappers to improve the state management, an important part of any javascript app today. In this tutorial we going to see how create a simple app using it and React.js.
+Fluxo provides to your app object and arrays wrappers to improve the state management, an important part of any javascript app today. In this tutorial we going to see how to create a simple app using it and React.js with a [derivative Facebook Flux pattern](http://blog.samuelsimoes.com/javascript/2016/02/27/facebook-flux-and-mvc.html).
 
 :bulb: You can check and try this on the **[JSFiddle](https://jsfiddle.net/samuelsimoes/j6ggckpt)**.
 
